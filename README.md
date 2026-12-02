@@ -8,7 +8,7 @@ Parametric OpenSCAD models for 3D printing. Every model lives in `src/<model>/` 
 |---|---|---|---|
 | [calendar-card-stand](#calendar-card-stand) | Parametric stand for a pack of cards (e.g. a card calendar of 148 × 105 mm cards, 13 mm thick): a tray that holds the pack at its bottom edge and a separate prop that tilts it to a chosen angle. An all-in-one variant with both parts fused together is included. | 1.0.1 | `holder`, `prop`, `all-in-one` |
 | [filament-cutting-holder](#filament-cutting-holder) | Parametric block with a filament channel for cutting filament at defined angles: a 90° cutter slot at one end, angled slots (by default 60° and 45°) at the other end, chamfered edges and magnet holes in the bottom face. | 1.0.0 | `holder` |
-| [laskakit-wled-case](#laskakit-wled-case) | Slim case with a lid for the LaskaKit ESP32 WLED controller board, redrawn as a parametric OpenSCAD model. Based on the LaskaKit ESPwled slim case: <https://github.com/LaskaKit/ESPwled/tree/main/3D/slimcase.3mf> | 1.0.0 | `case`, `lid` |
+| [laskakit-wled-case](#laskakit-wled-case) | Slim case with a lid for the LaskaKit ESP32 WLED controller board, redrawn as a parametric OpenSCAD model. Based on the LaskaKit ESPwled slim case: <https://github.com/LaskaKit/ESPwled/tree/main/3D/slimcase.3mf> | 1.1.0 | `case`, `lid`, `pin` |
 | [name-letter](#name-letter) | Big capital first letter of a name with the whole name inlaid across it. Two parts: `letter` (with a pocket) and `name` (the inlay to glue in); print them in two colours. | 1.0.1 | `letter`, `name` |
 | [the-beatles-light](#the-beatles-light) | Black box with the "The Beatles" logo cut into the bottom, and a white insert that fills the letters. The box follows the outline of the logo at a constant distance, so the whole thing is a lightbox for a LED strip or a lamp. Based on the logo in `_ref/The_Beatles_logo.svg`. | 1.0.0 | `box`, `insert`, `back` |
 | [zbminir2-cord-floor-switch](#zbminir2-cord-floor-switch) | Round two-part enclosure for a Sonoff ZBMINIR2 module with a cable passage and clamp on both ends, plus a floor-switch button with a spring-loaded cap. | 1.0.0 | `base`, `lid`, `clamp`, `cap` |
@@ -49,15 +49,16 @@ Parametric block with a filament channel for cutting filament at defined angles:
 
 Slim case with a lid for the LaskaKit ESP32 WLED controller board, redrawn as a parametric OpenSCAD model. Based on the LaskaKit ESPwled slim case: <https://github.com/LaskaKit/ESPwled/tree/main/3D/slimcase.3mf>
 
-<img src="dist/laskakit-wled-case/v1.0.0/images/laskakit-wled-case-preview.png" alt="laskakit-wled-case preview" width="340">
+<img src="dist/laskakit-wled-case/v1.1.0/images/laskakit-wled-case-standard-preview.png" alt="laskakit-wled-case standard-preview" width="340"> <img src="dist/laskakit-wled-case/v1.1.0/images/laskakit-wled-case-pin-preview.png" alt="laskakit-wled-case pin-preview" width="340">
 
 - Source: [`src/laskakit-wled-case/laskakit-wled-case.scad`](src/laskakit-wled-case/laskakit-wled-case.scad)
 - Documentation: [`src/laskakit-wled-case/README.md`](src/laskakit-wled-case/README.md)
-- Current version: **1.0.0**
-- Parts: `case`, `lid`
+- Current version: **1.1.0**
+- Parts: `case`, `lid`, `pin`
 
 | Version | Download (STL) | Source | Changes |
 |---|---|---|---|
+| 1.1.0 | [laskakit-wled-case-pin-lid.stl](dist/laskakit-wled-case/v1.1.0/laskakit-wled-case-pin-lid.stl)<br>[laskakit-wled-case-pin-pin.stl](dist/laskakit-wled-case/v1.1.0/laskakit-wled-case-pin-pin.stl)<br>[laskakit-wled-case-standard-case.stl](dist/laskakit-wled-case/v1.1.0/laskakit-wled-case-standard-case.stl)<br>[laskakit-wled-case-standard-lid.stl](dist/laskakit-wled-case/v1.1.0/laskakit-wled-case-standard-lid.stl) | [laskakit-wled-case-v1.1.0.scad](dist/laskakit-wled-case/v1.1.0/laskakit-wled-case-v1.1.0.scad) | second lid variant (preset `pin`): the lid has a pin through the mounting hole of the board into the free standing post; the pin is also its own part |
 | 1.0.0 | [laskakit-wled-case-case.stl](dist/laskakit-wled-case/v1.0.0/laskakit-wled-case-case.stl)<br>[laskakit-wled-case-lid.stl](dist/laskakit-wled-case/v1.0.0/laskakit-wled-case-lid.stl) | [laskakit-wled-case-v1.0.0.scad](dist/laskakit-wled-case/v1.0.0/laskakit-wled-case-v1.0.0.scad) | first release: 12 mm high case with cable tunnel, M3 heat-set insert ears and USB-C recess, plus lid with countersunk M3 pads |
 
 ## name-letter

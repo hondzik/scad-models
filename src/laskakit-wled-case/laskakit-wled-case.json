@@ -1,0 +1,22 @@
+{
+    "parameterSets": {
+        "design default values": {
+            "lid_pin": "false",
+            "nut_type": "M3",
+            "pin_depth": "2.5",
+            "tunnel_hole_width": "6",
+            "tunnel_length": "63.28",
+            "tunnel_width": "16",
+            "wall": "2.1"
+        },
+        "standard": {
+            "lid_pin": "false",
+            "parts": "[\"case\", \"lid\"]"
+        },
+        "pin": {
+            "lid_pin": "true",
+            "parts": "[\"lid\", \"pin\"]"
+        }
+    },
+    "fileFormatVersion": "1"
+}

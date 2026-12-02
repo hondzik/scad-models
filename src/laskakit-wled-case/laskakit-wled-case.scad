@@ -7,17 +7,27 @@
 // floor hole and ears for heat-set inserts) and `lid` (plate with a rebate that fits into the box and the tunnel and pads over the
 // ears with countersunk M3 holes). Print both with the outer face on the bed. The lid is turned over onto the box and screwed
 // to the heat-set inserts in the ears.
-// `part = "all"` shows both parts side by side. Origin of both parts is the outer corner (X along the width, Y along the length).
+// The lid has two variants (presets): `standard` and `pin` - the second one has a pin that goes through the mounting hole of the board
+// (the wide part of the pin rests on the board, the thin part fixes its position) into the hole of the free standing post. Both are screwed to the ears.
+// `pin` is the pin alone, standing on its wide end (the preset `pin` builds it as its own STL too, e.g. for a spare). `part = "all"` shows
+// the case and the lid side by side. Origin of both parts is the outer corner (X along the width, Y along the length).
 // Only the wall thickness is a parameter (it applies to the side walls, the floor and the lid plate); the inner dimensions of the box
 // (23.6 x 51.72 x 11 mm) and everything inside it stay fixed, so the outer size grows with the wall.
 //
 // CHANGELOG (newest first; parsed by scripts/build-stl.mjs - format: "// <version> - <summary>", indented lines continue the entry)
+// 1.1.0 - second lid variant (preset `pin`): the lid has a pin through the mounting hole of the board into the free standing post; the pin is also its own part
 // 1.0.0 - first release: 12 mm high case with cable tunnel, M3 heat-set insert ears and USB-C recess, plus lid with countersunk M3 pads
 
 /* [Walls] */
 // thickness of all walls: side walls, floor and lid plate (the inner dimensions stay the same) [mm]
 wall = 2.1; // [1.5 : 0.1 : 4]
 nut_type = "M3"; // ["M2", "M2.5", "M3", "M4", "M5", "M6"]
+
+/* [Lid] */
+// lid with a pin that goes through the mounting hole of the board into the hole of the free standing post (the preset `pin` sets it)
+lid_pin = false;
+// how deep the pin goes into the post [mm]
+pin_depth = 2.5;
 
 /* [Tunnel */
 tunnel_width = 16; // width of the cable tunnel [mm]
@@ -26,9 +36,9 @@ tunnel_hole_width = 6; // width of the hole for the cable tunnel [mm]
 
 /* [Hidden] */
 $fn = 48;
-parts = ["case", "lid"];
+parts = ["case", "lid", "pin"];
 part = "all";
-model_version = "1.0.0";
+model_version = "1.1.0";
 preview_part = "assembled"; // part rendered for the assembled preview image (see scripts/build-stl.mjs)
 preview_camera = [55, 0, -125]; // looks at the left wall with the USB-C opening
 
@@ -163,7 +173,41 @@ module case(wall, inner, post_b_in, wall_posts_in, nut_type, tunnel_width, tunne
     }
 }
 
-module lid(wall, inner, nut_type, tunnel_width, tunnel_length, lid_gap = 0.1, lid_rim_h = 1, lid_rim_w = 1.3, screw_d = 3.4, screw_head_d = 6.2) {
+// the pin of the lid, in the coordinates of the lid: from the pocket in the lid down (in the box) through the mounting hole of the board
+// (Ø pcb_hole_d, the board lies on the post) into the hole of the free standing post (Ø post_hole_d), pin_depth deep.
+// From the lid to the top of the board the pin is wide (Ø wide_d: it prints better, the lid is on the bed and the pin grows from it, and it
+// rests on the board with its shoulder); it is thin only through the board and in the post. The nearest component of the board is 2.9 mm
+// from the axis, so the wide part (Ø 4.2 = 2.1 mm from the axis) has room.
+module lid_pin(wall, inner, post_b_in, pin_depth, post_h, pcb_hole_d, post_hole_d, pin_clear, wide_d = 4.2, pcb_t = 1.6) {
+    eps = 0.01;
+    width = inner[0] + 2 * wall;
+    lid_t = wall + 0.2;
+    height = inner[2] + wall;                 // outer height of the box
+    z_pcb = height + lid_t - (wall + post_h); // underside of the board, in the coordinates of the lid (the lid is turned over)
+    z_top = z_pcb - pcb_t;                    // top of the board
+    b = at(post_b_in, wall);
+    translate([width - b[0], b[1], wall - eps]) {
+        // wide part: from the lid to the top of the board, the shoulder lies on the board
+        cylinder(d = wide_d, h = z_top - wall + eps);
+        // through the board
+        translate([0, 0, z_top - wall]) cylinder(d = pcb_hole_d - 2 * pin_clear, h = pcb_t + eps);
+        // tip in the hole of the post, with a chamfer
+        translate([0, 0, z_pcb - wall]) {
+            cylinder(d = post_hole_d - 2 * pin_clear, h = pin_depth - 0.4);
+            translate([0, 0, pin_depth - 0.4]) cylinder(d1 = post_hole_d - 2 * pin_clear, d2 = post_hole_d - 2 * pin_clear - 0.8, h = 0.4);
+        }
+    }
+}
+
+// the pin alone (part "pin"): standing on its wide end, the axis in the origin
+module pin_alone(wall, inner, post_b_in, pin_depth) {
+    width = inner[0] + 2 * wall;
+    b = at(post_b_in, wall);
+    translate([-(width - b[0]), -b[1], -(wall - 0.01)]) lid_pin(wall, inner, post_b_in, pin_depth, 2.7, 2.5, 1.9, 0.15);
+}
+
+module lid(wall, inner, nut_type, tunnel_width, tunnel_length, lid_gap = 0.1, lid_rim_h = 1, lid_rim_w = 1.3, screw_d = 3.4, screw_head_d = 6.2,
+    pin = false, post_b_in = [0, 0], pin_depth = 2.5, post_h = 2.7, pcb_hole_d = 2.5, post_hole_d = 1.9, pin_clear = 0.15) {
     eps = 0.01;
     width = inner[0] + 2 * wall;
     length = inner[1] + 2 * wall;
@@ -194,6 +238,8 @@ module lid(wall, inner, nut_type, tunnel_width, tunnel_length, lid_gap = 0.1, li
             }
             // pads over the ears of the box (the box ears are as high as the box, so the lid lies directly on them)
             at_ears(spots) linear_extrude(lid_t) nutOutline(nut_type);
+            // pin: through the mounting hole of the board (it lies on the post) into the hole of the free standing post
+            if (pin) lid_pin(wall, inner, post_b_in, pin_depth, post_h, pcb_hole_d, post_hole_d, pin_clear);
         }
         // M3 screw holes with countersink (cone) for the flat head, opening to the outer face
         at_ears(spots) {
@@ -210,20 +256,26 @@ module board(wall, floor_t, trim) {
     translate([wall + 11.8, wall + 10.96 - trim, floor_t + 0.9]) rotate([0, 0, 90]) import("_ref/ESPwled_v1.stl");
 }
 
-// everything put together, coloured (preview only): the lid is turned over onto the box
-module assembled(wall, inner, post_b_in, wall_posts_in, nut_type, tunnel_width, tunnel_length, tunnel_hole_width, trim) {
+// everything put together, coloured (preview only): the lid is turned over onto the box.
+// The preview of the variant with the pin shows the bottom of the box, the inserted board and the pin (dark red) without the lid, so the pin
+// can be seen going through the board into the post.
+module assembled(wall, inner, post_b_in, wall_posts_in, nut_type, tunnel_width, tunnel_length, tunnel_hole_width, trim, pin, pin_depth) {
     width = inner[0] + 2 * wall;
     height = inner[2] + wall;
     lid_t = wall + 0.2;
     color("#e67e22") case(wall, inner, post_b_in, wall_posts_in, nut_type, tunnel_width, tunnel_length, tunnel_hole_width, trim);
     color("#1e8449") board(wall, wall, trim);
-    color("#3498db", 0.5) translate([width, 0, height + lid_t]) rotate([0, 180, 0]) lid(wall, inner, nut_type, tunnel_width, tunnel_length);
+    translate([width, 0, height + lid_t]) rotate([0, 180, 0]) {
+        if (pin) color("#8b1a1a") lid_pin(wall, inner, post_b_in, pin_depth, 2.7, 2.5, 1.9, 0.15);
+        else color("#3498db", 0.5) lid(wall, inner, nut_type, tunnel_width, tunnel_length);
+    }
 }
 
 module render_part(p) {
     if (p == "case") case(wall, inner, post_b_in, wall_posts_in, nut_type, tunnel_width, tunnel_length, tunnel_hole_width, trim);
-    else if (p == "lid") lid(wall, inner, nut_type, tunnel_width, tunnel_length);
-    else if (p == "assembled") assembled(wall, inner, post_b_in, wall_posts_in, nut_type, tunnel_width, tunnel_length, tunnel_hole_width, trim);
+    else if (p == "lid") lid(wall, inner, nut_type, tunnel_width, tunnel_length, pin = lid_pin, post_b_in = post_b_in, pin_depth = pin_depth);
+    else if (p == "pin") pin_alone(wall, inner, post_b_in, pin_depth);
+    else if (p == "assembled") assembled(wall, inner, post_b_in, wall_posts_in, nut_type, tunnel_width, tunnel_length, tunnel_hole_width, trim, lid_pin, pin_depth);
     else assert(false, str("unknown part: ", p));
 }
 
