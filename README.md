@@ -10,6 +10,7 @@ Parametric OpenSCAD models for 3D printing. Every model lives in `src/<model>/` 
 | [filament-cutting-holder](#filament-cutting-holder) | Parametric block with a filament channel for cutting filament at defined angles: a 90° cutter slot at one end, angled slots (by default 60° and 45°) at the other end, chamfered edges and magnet holes in the bottom face. | 1.0.0 | `holder` |
 | [laskakit-wled-case](#laskakit-wled-case) | Slim case with a lid for the LaskaKit ESP32 WLED controller board, redrawn as a parametric OpenSCAD model. Based on the LaskaKit ESPwled slim case: <https://github.com/LaskaKit/ESPwled/tree/main/3D/slimcase.3mf> | 1.0.0 | `case`, `lid` |
 | [name-letter](#name-letter) | Big capital first letter of a name with the whole name inlaid across it. Two parts: `letter` (with a pocket) and `name` (the inlay to glue in); print them in two colours. | 1.0.1 | `letter`, `name` |
+| [the-beatles-light](#the-beatles-light) | Black box with the "The Beatles" logo cut into the bottom, and a white insert that fills the letters. The box follows the outline of the logo at a constant distance, so the whole thing is a lightbox for a LED strip or a lamp. Based on the logo in `_ref/The_Beatles_logo.svg`. | 1.0.0 | `box`, `insert`, `back` |
 | [zbminir2-cord-floor-switch](#zbminir2-cord-floor-switch) | Round two-part enclosure for a Sonoff ZBMINIR2 module with a cable passage and clamp on both ends, plus a floor-switch button with a spring-loaded cap. | 1.0.0 | `base`, `lid`, `clamp`, `cap` |
 | [zbminir2-cord-switch](#zbminir2-cord-switch) | Rectangular two-part enclosure for a Sonoff ZBMINIR2 module with a cable passage and clamp on both short sides. Superseded by the round variant `zbminir2-cord-floor-switch`. | 1.0.0 | `base`, `lid`, `clamp` |
 
@@ -74,6 +75,21 @@ Big capital first letter of a name with the whole name inlaid across it. Two par
 |---|---|---|---|
 | 1.0.1 | [name-letter-clara-letter.stl](dist/name-letter/v1.0.1/name-letter-clara-letter.stl)<br>[name-letter-clara-name.stl](dist/name-letter/v1.0.1/name-letter-clara-name.stl)<br>[name-letter-daniel-letter.stl](dist/name-letter/v1.0.1/name-letter-daniel-letter.stl)<br>[name-letter-daniel-name.stl](dist/name-letter/v1.0.1/name-letter-daniel-name.stl) | [name-letter-v1.0.1.scad](dist/name-letter/v1.0.1/name-letter-v1.0.1.scad) | fix: the name pocket in the letter ignored name_lower_case, so it did not match the inlay |
 | 1.0.0 | [name-letter-daniel-letter.stl](dist/name-letter/v1.0.0/name-letter-daniel-letter.stl)<br>[name-letter-daniel-name.stl](dist/name-letter/v1.0.0/name-letter-daniel-name.stl)<br>[name-letter-eliska-letter.stl](dist/name-letter/v1.0.0/name-letter-eliska-letter.stl)<br>[name-letter-eliska-name.stl](dist/name-letter/v1.0.0/name-letter-eliska-name.stl)<br>[name-letter-honza-letter.stl](dist/name-letter/v1.0.0/name-letter-honza-letter.stl)<br>[name-letter-honza-name.stl](dist/name-letter/v1.0.0/name-letter-honza-name.stl)<br>[name-letter-klara-letter.stl](dist/name-letter/v1.0.0/name-letter-klara-letter.stl)<br>[name-letter-klara-name.stl](dist/name-letter/v1.0.0/name-letter-klara-name.stl)<br>[name-letter-petra-letter.stl](dist/name-letter/v1.0.0/name-letter-petra-letter.stl)<br>[name-letter-petra-name.stl](dist/name-letter/v1.0.0/name-letter-petra-name.stl)<br>[name-letter-terezka-letter.stl](dist/name-letter/v1.0.0/name-letter-terezka-letter.stl)<br>[name-letter-terezka-name.stl](dist/name-letter/v1.0.0/name-letter-terezka-name.stl)<br>[name-letter-tom-letter.stl](dist/name-letter/v1.0.0/name-letter-tom-letter.stl)<br>[name-letter-tom-name.stl](dist/name-letter/v1.0.0/name-letter-tom-name.stl) | [name-letter-v1.0.0.scad](dist/name-letter/v1.0.0/name-letter-v1.0.0.scad) | first release: letter + name inlay, assembled coloured preview, presets per name, optional stand (auto/yes/no) |
+
+## the-beatles-light
+
+Black box with the "The Beatles" logo cut into the bottom, and a white insert that fills the letters. The box follows the outline of the logo at a constant distance, so the whole thing is a lightbox for a LED strip or a lamp. Based on the logo in `_ref/The_Beatles_logo.svg`.
+
+<img src="dist/the-beatles-light/v1.0.0/images/the-beatles-light-preview.png" alt="the-beatles-light preview" width="340">
+
+- Source: [`src/the-beatles-light/the-beatles-light.scad`](src/the-beatles-light/the-beatles-light.scad)
+- Documentation: [`src/the-beatles-light/README.md`](src/the-beatles-light/README.md)
+- Current version: **1.0.0**
+- Parts: `box`, `insert`, `back`
+
+| Version | Download (STL) | Source | Changes |
+|---|---|---|---|
+| 1.0.0 | [the-beatles-light-back.stl](dist/the-beatles-light/v1.0.0/the-beatles-light-back.stl)<br>[the-beatles-light-box.stl](dist/the-beatles-light/v1.0.0/the-beatles-light-box.stl)<br>[the-beatles-light-insert.stl](dist/the-beatles-light/v1.0.0/the-beatles-light-insert.stl) | [the-beatles-light-v1.0.0.scad](dist/the-beatles-light/v1.0.0/the-beatles-light-v1.0.0.scad) | first release: parametric box with the logo cut into the bottom, white insert (THE + BEATLES in one piece), back wall with snap-fit latches, LED strip pad and M3 holes for the controller box |
 
 ## zbminir2-cord-floor-switch
 
